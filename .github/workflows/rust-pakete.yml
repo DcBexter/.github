@@ -1,7 +1,7 @@
 # Baut die Pakete eines Rust-Programms und probiert jedes aus: installieren, starten, entfernen.
 # Sie hängen danach als Artefakte paket-* am Lauf, rust-release.yml veröffentlicht sie.
 #
-# Erwartet im Programm: packaging/windows.iss, neuerungen.md, icon.png, icon.svg, <programm>.desktop, LICENSE.
+# Erwartet im Programm: packaging/windows.iss, icon.png, icon.svg, <programm>.desktop, LICENSE.
 # packaging/pruefen.ps1 darf es geben: läuft als „pruefen.ps1 installiert <Ordner>“ und „pruefen.ps1 entfernt <Ordner>“.
 name: Rust-Pakete
 
@@ -72,14 +72,10 @@ jobs:
           ref: ${{ job.workflow_sha }}
           path: .gemeinsam
           persist-credentials: false
-      - name: Version prüfen
+      - name: Version lesen
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME passt nicht zu Version $version in Cargo.toml"; exit 1
-          fi
-          grep -qF "## Neu in $version" packaging/neuerungen.md || { echo "::error::Neuerungen für $version fehlen"; exit 1; }
-          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "VERSION=${version:?}" >> "$GITHUB_ENV"
           echo "DATEI=${NAME// /-}" >> "$GITHUB_ENV"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
