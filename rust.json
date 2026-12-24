@@ -28,24 +28,23 @@
       "automerge": false
     },
     {
-      "description": "Eigene Bibliotheken sofort. Einen Tag nach Pixel Panel, das in seiner renovate.json nicht wartet",
+      "description": "Die eigenen Bausteine sofort. Einen Tag nach Pixel Panel, das in seiner renovate.json nicht wartet",
       "matchManagers": ["cargo"],
-      "matchPackageNames": ["DcBexter/egui-app-update", "DcBexter/egui-look"],
+      "matchPackageNames": ["DcBexter/rust-bausteine"],
       "schedule": ["at any time"],
       "minimumReleaseAge": "1 day",
       "prConcurrentLimit": 0,
       "branchConcurrentLimit": 0,
       "prHourlyLimit": 0,
       "separateMinorPatch": true,
-      "groupName": "gemeinsame Bibliotheken, neue Schnittstelle",
+      "groupName": null,
       "automerge": false
     },
     {
       "description": "0.1.1 nach 0.1.0: Die Schnittstelle passt noch, daraus geht von selbst eine neue Version des Programms hervor",
       "matchManagers": ["cargo"],
-      "matchPackageNames": ["DcBexter/egui-app-update", "DcBexter/egui-look"],
+      "matchPackageNames": ["DcBexter/rust-bausteine"],
       "matchUpdateTypes": ["patch"],
-      "groupName": "gemeinsame Bibliotheken",
       "automerge": true,
       "bumpVersion": "patch"
     }

@@ -17,6 +17,6 @@ One place for checking, packaging and releasing the Rust programs. Each program 
 
 Programs pin a full commit with the version behind it: `uses: DcBexter/.github/rust/pruefen@<commit> # v1.0.0`. After a change here, tag a new version; Renovate then updates the programs.
 
-### New versions of the shared libraries
+### New versions of the shared crates
 
-A new compatible tag of [egui-app-update](https://github.com/DcBexter/egui-app-update) or [egui-look](https://github.com/DcBexter/egui-look) (`0.1.1` after `0.1.0`) reaches the programs by itself: Renovate opens a pull request that also raises the program's version, merges it once the required checks are green, and the push to `main` releases it. The news come from the releases of the library, under `## Neu in 0.1.1` and `## New in 0.1.1`. Pixel Panel goes first, the others wait a day. To stop a bad version, tag a fixed one before the day is over. `0.2.0` stays open for a human.
+A new compatible tag of [rust-bausteine](https://github.com/DcBexter/rust-bausteine) (`0.1.1` after `0.1.0`) reaches the programs by itself: Renovate opens a pull request that also raises the program's version, merges it once the required checks are green, and the push to `main` releases it. The news come from the releases there, under `## Neu in 0.1.1` and `## New in 0.1.1`. Pixel Panel goes first, the others wait a day. To stop a bad version, tag a fixed one before the day is over. `0.2.0` stays open for a human.
