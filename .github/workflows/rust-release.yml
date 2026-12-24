@@ -1,0 +1,46 @@
+# Veröffentlicht die Pakete aus rust-pakete.yml als GitHub-Release. Ohne Tag läuft alles außer dem Veröffentlichen.
+# Der aufrufende Job braucht „contents: write“ und wartet auf Prüfungen und Pakete.
+name: Rust-Release
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: Name im Titel des Release
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  release:
+    name: Veröffentlichen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # die Neuerungen stehen im Quellcode
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: packaging
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: paket-*
+          path: dist
+          merge-multiple: true
+      - name: Prüfsummen
+        run: |
+          test -s packaging/neuerungen.md
+          cd dist
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      # Die Dateinamen bleiben von Version zu Version gleich: README und Update-Funktion verweisen darauf.
+      - name: Release veröffentlichen
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NAME: ${{ inputs.name }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$NAME $GITHUB_REF_NAME" --notes-file packaging/neuerungen.md --generate-notes
